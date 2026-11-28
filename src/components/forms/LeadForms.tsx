@@ -9,7 +9,8 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react";
-import { ArrowLeft, ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Phone } from "lucide-react";
+import { WhatsAppIcon } from "../icons";
 import { submitLead, type LeadState, type LeadType } from "@/app/actions";
 import { dict, type Lang } from "@/content/i18n";
 import { site } from "@/content/site";
@@ -72,7 +73,7 @@ function Submit({ pending, label, children }: { pending: boolean; label: string;
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className="inline-flex min-h-12 items-center justify-center gap-3 bg-amber px-6 text-[0.9375rem] font-bold text-night transition-colors hover:bg-amber-deep disabled:cursor-wait disabled:opacity-60 max-sm:w-full"
+      className="btn btn-cta max-sm:w-full"
     >
       {pending ? label : children}
       {!pending && <ArrowRight aria-hidden className="size-4" />}
@@ -83,7 +84,7 @@ function Submit({ pending, label, children }: { pending: boolean; label: string;
 function FormMessage({ state }: { state: LeadState }) {
   if (state.status !== "error" || !state.message) return null;
   return (
-    <p role="alert" className="border-l-2 border-[#b42318] bg-[#b42318]/8 px-4 py-3 text-[0.9375rem] text-fg">
+    <p role="alert" className="rounded-lg border border-[#b42318]/30 bg-[#b42318]/6 px-4 py-3 text-[0.9375rem] text-fg">
       {state.message}
     </p>
   );
@@ -106,7 +107,7 @@ export function Success({
   useEffect(() => heading.current?.focus(), []);
   return (
     <div role="status" className="flex flex-col items-start gap-6 py-2">
-      <span className="grid size-12 place-items-center bg-amber text-night">
+      <span className="grid size-14 place-items-center rounded-full bg-teal text-snow shadow-card">
         <Check aria-hidden className="size-6" strokeWidth={2.5} />
       </span>
       <div>
@@ -116,7 +117,7 @@ export function Success({
         <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-fg-2">{copy.body}</p>
       </div>
 
-      <div className="w-full bg-ink p-4">
+      <div className="w-full rounded-xl border border-teal/25 bg-teal-soft p-4">
         <p className="eyebrow text-fg-3">{t.ref}</p>
         <p className="mt-1 font-display text-2xl font-semibold tracking-wider text-accent">{state.ref}</p>
       </div>
@@ -126,7 +127,7 @@ export function Success({
         <div className="mt-3 flex flex-wrap gap-2">
           <a
             href={`tel:${site.contact.phone.replace(/\s/g, "")}`}
-            className="inline-flex min-h-11 items-center gap-2 border border-line-strong px-4 text-[0.9375rem] font-semibold text-fg hover:border-amber"
+            className="btn btn-outline min-h-11 px-4"
           >
             <Phone aria-hidden className="size-4" /> {t.call} {site.contact.phone}
           </a>
@@ -134,9 +135,9 @@ export function Success({
             href={`https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(`Reference ${state.ref}`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 border border-line-strong px-4 text-[0.9375rem] font-semibold text-fg hover:border-amber"
+            className="btn btn-outline min-h-11 px-4"
           >
-            <MessageCircle aria-hidden className="size-4" /> {t.whatsapp}
+            <WhatsAppIcon className="size-4 text-whatsapp" /> {t.whatsapp}
           </a>
         </div>
       </div>
@@ -144,7 +145,7 @@ export function Success({
       <button
         type="button"
         onClick={onReset}
-        className="min-h-11 border-b border-fg text-[0.9375rem] font-semibold text-fg hover:border-amber hover:text-accent"
+        className="min-h-11 text-[0.9375rem] font-semibold text-accent underline underline-offset-4 hover:text-fg"
       >
         {t.another}
       </button>
@@ -211,7 +212,7 @@ function TwoStep({
         <ol className="grid grid-cols-2 gap-2" aria-label={dict[lang].formView.progress}>
           {steps.map((s, i) => (
             <li key={s.title} aria-current={step === i ? "step" : undefined}>
-              <span className={`block h-1 ${step >= i ? "bg-amber" : "bg-line-strong"}`} />
+              <span className={`block h-1.5 rounded-full ${step >= i ? "bg-teal" : "bg-ink-3"}`} />
               <span className={`mt-2 block text-[0.8125rem] ${step === i ? "font-semibold text-fg" : "text-fg-3"}`}>
                 {d.stepOf(i + 1)} · {s.title}
               </span>
@@ -251,7 +252,7 @@ function TwoStep({
             <button
               type="button"
               onClick={next}
-              className="inline-flex min-h-12 items-center justify-center gap-3 bg-amber px-6 text-[0.9375rem] font-bold text-night transition-colors hover:bg-amber-deep max-sm:w-full"
+              className="btn btn-cta max-sm:w-full"
             >
               {d.next}
               <ArrowRight aria-hidden className="size-4" />
@@ -373,7 +374,7 @@ export function CompanyForm({ lang, onReset }: FormProps) {
                     value="yes"
                     checked={flexible}
                     onChange={(ev) => setFlexible(ev.target.checked)}
-                    className="size-5 accent-[var(--color-amber)]"
+                    className="size-5 accent-[var(--color-teal)]"
                   />
                   {c.flexible}
                 </label>
@@ -403,6 +404,11 @@ export function WorkerForm({ lang, onReset }: FormProps) {
   const [homeState, setHomeState] = useState("");
   const [workCity, setWorkCity] = useState("Bengaluru");
   const [availability, setAvailability] = useState("");
+  // Pre-select the work type when arriving from a homepage tile (?work=…).
+  const [workFromUrl] = useState(() => {
+    const q = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("work");
+    return d.options.work.some((o) => o.value === q) ? (q as string) : "";
+  });
   const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
   // Relocation matters when the person lives outside the state of the city they want to work in.
   const askRelocate = homeState !== "" && !(homeState === "Karnataka" && workCity === "Bengaluru");
@@ -459,7 +465,16 @@ export function WorkerForm({ lang, onReset }: FormProps) {
           fields: [],
           content: (
             <FieldGrid>
-              <Select name="work" label={w.work} hi={h?.work} options={d.options.work} required error={e.work} className="sm:col-span-2" />
+              <Select
+                name="work"
+                label={w.work}
+                hi={h?.work}
+                options={d.options.work}
+                defaultValue={workFromUrl}
+                required
+                error={e.work}
+                className="sm:col-span-2"
+              />
               <Select
                 name="workCity"
                 label={w.workCity}

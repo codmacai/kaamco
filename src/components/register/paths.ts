@@ -15,8 +15,8 @@ export type RegisterPath = Dict["paths"][PathKey] & {
 };
 
 const BASE = [
-  { key: "company", hash: "#need-manpower", n: "01", image: aisle, position: "50% 50%" },
-  { key: "worker", hash: "#find-work", n: "02", image: worker, position: "50% 20%" },
+  { key: "company", hash: "#need-manpower", n: "01", image: aisle, position: "50% 55%" },
+  { key: "worker", hash: "#find-work", n: "02", image: worker, position: "50% 22%" },
   { key: "supplier", hash: "#supply-manpower", n: "03", image: team, position: "62% 50%" },
 ] as const;
 

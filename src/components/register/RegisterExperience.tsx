@@ -7,7 +7,6 @@ import { ArrowUpRight } from "lucide-react";
 import Logo from "../Logo";
 import Chooser from "./Chooser";
 import FormView from "./FormView";
-import Intro from "./Intro";
 import { dict, lp, type Lang } from "@/content/i18n";
 import LangSwitch from "../LangSwitch";
 import { getPaths, PATHS, type PathKey } from "./paths";
@@ -31,21 +30,11 @@ function withTransition(update: () => void) {
 
 export default function RegisterExperience({ lang }: { lang: Lang }) {
   const t = dict[lang].register;
-  const [intro, setIntro] = useState(true);
-  const [fast, setFast] = useState(false); // true once the intro was skipped or the visitor moved on
   const [view, setView] = useState<View>("choose");
   const pushed = useRef(false);
 
-  const finishIntro = useCallback(() => setIntro(false), []);
-  const skipIntro = useCallback(() => {
-    setFast(true);
-    setIntro(false);
-  }, []);
-
   const show = useCallback((v: View) => {
     withTransition(() => {
-      setFast(true);
-      setIntro(false);
       setView(v);
       window.scrollTo({ top: 0, behavior: "instant" });
     });
@@ -55,11 +44,9 @@ export default function RegisterExperience({ lang }: { lang: Lang }) {
   useEffect(() => {
     const id = requestAnimationFrame(() => {
       const v = viewFromHash();
-      if (v !== "choose") {
-        setFast(true);
-        setIntro(false);
-        setView(v);
-      }
+      if (v !== "choose") setView(v);
+      // Deep links hide the chooser until the form is shown (DeepLink.tsx), so it never flashes.
+      document.documentElement.classList.remove("kc-deep");
     });
     const onPop = () => show(viewFromHash());
     window.addEventListener("popstate", onPop);
@@ -92,10 +79,8 @@ export default function RegisterExperience({ lang }: { lang: Lang }) {
   const path = view === "choose" ? null : getPaths(lang).find((p) => p.key === view)!;
 
   return (
-    <div className="kc-stage kc-grain min-h-dvh overflow-x-clip bg-ink" data-intro={fast ? "off" : "on"}>
-      {intro && <Intro lang={lang} onDone={finishIntro} onSkip={skipIntro} />}
-
-      <header className="sticky top-0 z-50 border-b border-line bg-ink/80 backdrop-blur-md">
+    <div className="kc-stage flex min-h-dvh flex-col overflow-x-clip bg-ink">
+      <header className="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-md">
         <div className="flex h-16 items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-10">
           {view === "choose" ? (
             <span className="flex items-center">
@@ -107,11 +92,9 @@ export default function RegisterExperience({ lang }: { lang: Lang }) {
             </button>
           )}
           <div className="flex items-center gap-3">
-            <p className="eyebrow hidden text-fg-3 md:block">{t.label}</p>
-            <span aria-hidden className="hidden h-4 w-px bg-line-strong md:block" />
             <Link
               href={lp("/", lang)}
-              className="hidden h-10 items-center gap-2 px-2 text-[0.8125rem] font-medium text-fg-2 transition-colors hover:text-fg sm:inline-flex"
+              className="hidden h-10 items-center gap-2 px-2 text-[0.875rem] font-medium text-fg-2 transition-colors hover:text-fg sm:inline-flex"
             >
               {t.visit} <ArrowUpRight aria-hidden className="size-4" />
             </Link>
@@ -120,7 +103,13 @@ export default function RegisterExperience({ lang }: { lang: Lang }) {
         </div>
       </header>
 
-      {path ? <FormView key={path.key} lang={lang} path={path} onBack={back} /> : <Chooser lang={lang} onChoose={choose} />}
+      {path ? (
+        <FormView key={path.key} lang={lang} path={path} onBack={back} />
+      ) : (
+        <div className="kc-chooser flex-1 bg-ink-2">
+          <Chooser lang={lang} onChoose={choose} />
+        </div>
+      )}
 
       <footer className="flex flex-col gap-2 border-t border-line px-5 py-5 text-xs text-fg-3 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
         <p>© 2026 KAAM-CO · {t.rights}</p>

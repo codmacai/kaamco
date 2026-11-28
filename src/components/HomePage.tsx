@@ -9,6 +9,8 @@ import HomeHero from "./HomeHero";
 import MobileCta from "./MobileCta";
 import Process from "./Process";
 import Services from "./Services";
+import TrustStrip from "./TrustStrip";
+import WorkersPartners from "./WorkersPartners";
 
 export default function HomePage({ lang }: { lang: Lang }) {
   const t = dict[lang];
@@ -67,7 +69,9 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <Header lang={lang} />
       <main id="main">
         <HomeHero lang={lang} />
+        <TrustStrip lang={lang} />
         <Services lang={lang} />
+        <WorkersPartners lang={lang} />
         <Process lang={lang} />
         <About lang={lang} />
         <Faq lang={lang} />

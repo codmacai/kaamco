@@ -25,7 +25,7 @@ function Form({ lang, onReset }: { lang: Lang; onReset: () => void }) {
           <Consent error={e.consent} />
         </div>
         {state.status === "error" && state.message && (
-          <p role="alert" className="border-l-2 border-[#b42318] bg-[#b42318]/8 px-4 py-3 text-[0.9375rem] text-fg sm:col-span-2">
+          <p role="alert" className="rounded-lg border border-[#b42318]/30 bg-[#b42318]/6 px-4 py-3 text-[0.9375rem] text-fg sm:col-span-2">
             {state.message}
           </p>
         )}
@@ -34,7 +34,7 @@ function Form({ lang, onReset }: { lang: Lang; onReset: () => void }) {
             type="submit"
             disabled={pending}
             aria-busy={pending}
-            className="inline-flex min-h-12 items-center justify-center gap-3 bg-fg px-6 text-[0.9375rem] font-bold text-ink transition-colors hover:bg-amber hover:text-night disabled:opacity-60 max-sm:w-full"
+            className="btn btn-cta max-sm:w-full"
           >
             {pending ? d.submitting : t.submit}
             {!pending && <ArrowRight aria-hidden className="size-4" />}

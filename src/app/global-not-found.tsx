@@ -15,10 +15,10 @@ export default function GlobalNotFound() {
           <h1 className="display mt-4 text-5xl text-fg">Page not found</h1>
           <p className="mt-4 text-base text-fg-2">The page you are looking for does not exist.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/" className="inline-flex min-h-12 items-center bg-amber px-6 font-bold text-night">
+            <Link href="/" className="btn btn-cta">
               Go to home
             </Link>
-            <Link href="/hi" lang="hi" className="inline-flex min-h-12 items-center border border-line-strong px-6 font-semibold text-fg">
+            <Link href="/hi" lang="hi" className="btn btn-outline">
               हिंदी
             </Link>
           </div>

@@ -2,6 +2,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { dict, type Lang } from "@/content/i18n";
 import { site } from "@/content/site";
 import ContactForm from "./forms/ContactForm";
+import { WhatsAppIcon } from "./icons";
 import Section from "./Section";
 
 export default function Contact({ lang }: { lang: Lang }) {
@@ -9,59 +10,60 @@ export default function Contact({ lang }: { lang: Lang }) {
   const { phone, whatsapp, email } = site.contact;
   const tel = `tel:${phone.replace(/\s/g, "")}`;
 
+  const rows = [
+    { icon: MapPin, label: t.location, value: t.locationValue },
+    { icon: Clock, label: t.response, value: t.responseValue },
+  ];
+
   return (
-    <Section id="contact" index="06" label={t.label} title={t.title}>
-      <div className="grid border-t border-line lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-        <ul className="grid content-start gap-px bg-line sm:grid-cols-2 lg:grid-cols-1">
-          <li className="flex gap-4 bg-ink p-6 lg:px-12">
-            <Phone aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.5} />
-            <div>
-              <p className="eyebrow text-fg-3">{t.phone}</p>
-              <a href={tel} className="mt-1.5 block font-display text-xl font-semibold text-fg hover:text-accent">
-                {phone}
+    <Section id="contact" label={t.label} title={t.title} tone="soft">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-8">
+        <div className="grid content-start gap-4">
+          <div className="rounded-2xl bg-navy p-6 text-snow lg:p-8">
+            <p className="eyebrow flex items-center gap-2 text-teal-light">
+              <Phone aria-hidden className="size-4" /> {t.phone}
+            </p>
+            <a href={tel} className="mt-3 block font-display text-2xl font-bold hover:text-teal-light lg:text-3xl">
+              {phone}
+            </a>
+            <div className="mt-5 grid grid-cols-2 gap-2">
+              <a href={tel} className="btn btn-light min-h-11 px-3 text-[0.875rem]">
+                <Phone aria-hidden className="size-4" /> {t.call}
               </a>
-              <p className="mt-2 flex gap-4 text-[0.9375rem]">
-                <a href={tel} className="font-semibold text-fg-2 underline underline-offset-2 hover:text-fg">
-                  {t.call}
-                </a>
-                <a
-                  href={`https://wa.me/${whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-fg-2 underline underline-offset-2 hover:text-fg"
-                >
-                  WhatsApp
-                </a>
-              </p>
+              <a
+                href={`https://wa.me/${whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn min-h-11 bg-whatsapp px-3 text-[0.875rem] text-snow hover:brightness-110"
+              >
+                <WhatsAppIcon className="size-4" /> WhatsApp
+              </a>
             </div>
-          </li>
+          </div>
           {email && (
-            <li className="flex gap-4 bg-ink p-6 lg:px-12">
-              <Mail aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.5} />
+            <div className="card flex gap-4 p-5">
+              <Mail aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.75} />
               <div>
                 <p className="eyebrow text-fg-3">{t.email}</p>
-                <a href={`mailto:${email}`} className="mt-1.5 block text-base text-fg hover:text-accent">
+                <a href={`mailto:${email}`} className="mt-1 block text-base text-fg hover:text-accent">
                   {email}
                 </a>
               </div>
-            </li>
+            </div>
           )}
-          <li className="flex gap-4 bg-ink p-6 lg:px-12">
-            <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.5} />
-            <div>
-              <p className="eyebrow text-fg-3">{t.location}</p>
-              <p className="mt-1.5 text-base text-fg">{t.locationValue}</p>
+          {rows.map(({ icon: Icon, label, value }) => (
+            <div key={label} className="card flex gap-4 p-5">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-teal-soft text-accent">
+                <Icon aria-hidden className="size-5" strokeWidth={1.75} />
+              </span>
+              <div>
+                <p className="eyebrow text-fg-3">{label}</p>
+                <p className="mt-1 text-base font-medium text-fg">{value}</p>
+              </div>
             </div>
-          </li>
-          <li className="flex gap-4 bg-ink p-6 lg:px-12">
-            <Clock aria-hidden className="mt-0.5 size-5 shrink-0 text-accent" strokeWidth={1.5} />
-            <div>
-              <p className="eyebrow text-fg-3">{t.response}</p>
-              <p className="mt-1.5 text-base text-fg">{t.responseValue}</p>
-            </div>
-          </li>
-        </ul>
-        <div className="border-line bg-ink-2 p-5 sm:p-8 lg:border-l lg:p-12">
+          ))}
+        </div>
+        <div className="card p-5 sm:p-8 lg:p-10">
           <ContactForm lang={lang} />
         </div>
       </div>

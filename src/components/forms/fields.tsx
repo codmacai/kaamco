@@ -86,7 +86,7 @@ export function Input({
         <div className="relative">
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 grid w-12 place-items-center border-r border-line-strong text-[0.9375rem] font-semibold text-fg-2"
+            className="pointer-events-none absolute inset-y-0 left-0 grid w-12 place-items-center rounded-l-[0.625rem] border-r border-line-strong bg-ink-2 text-[0.9375rem] font-semibold text-fg-2"
           >
             {prefix}
           </span>
@@ -203,7 +203,7 @@ export function Chips({
         {options.map((o) => (
           <label key={o.value} className="cursor-pointer">
             <input type="checkbox" name={name} value={o.value} className="peer sr-only" />
-            <span className="inline-flex min-h-11 items-center border border-line-strong px-4 text-[0.9375rem] text-fg-2 transition-colors peer-checked:border-amber peer-checked:bg-amber peer-checked:text-night peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-amber">
+            <span className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-ink px-4 text-[0.9375rem] font-medium text-fg-2 transition-colors hover:border-teal peer-checked:border-teal peer-checked:bg-teal peer-checked:text-snow peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-teal">
               {o.label}
             </span>
           </label>
@@ -229,11 +229,11 @@ export function Consent({ error }: { error?: string }) {
           required
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-0.5 size-5 shrink-0 accent-[var(--color-amber)]"
+          className="mt-0.5 size-5 shrink-0 accent-[var(--color-teal)]"
         />
         <span>
           {t.consentPre}
-          <Link href="/legal/privacy" target="_blank" className="font-semibold text-fg underline underline-offset-2">
+          <Link href="/legal/privacy" target="_blank" className="font-semibold text-accent underline underline-offset-2">
             {t.privacyLink}
           </Link>
           {t.consentPost}

@@ -260,7 +260,38 @@ const en = {
     rights: "All rights reserved.",
   },
 
-  mobileCta: { work: "Register for Work", workSub: "काम खोजें" as string | undefined, need: "Request Manpower" },
+  mobileCta: { work: "Find Work", workSub: "काम खोजें" as string | undefined, need: "Hire Manpower", whatsapp: "WhatsApp" },
+
+  trust: {
+    label: "Why businesses work with KAAM-CO",
+    items: [
+      { title: "Operating in Bengaluru", text: "Workforce coordination for businesses across the city." },
+      { title: "Every request reviewed", text: "Our team checks each requirement before we call you." },
+      { title: "Budget kept confidential", text: "No public rates. Terms are discussed directly." },
+      { title: "English & हिंदी", text: "Simple, mobile-first registration for workers." },
+    ],
+  },
+
+  workers: {
+    label: "For workers",
+    title: "Looking for work?",
+    sub: "काम चाहिए?" as string | undefined,
+    text: "Pick the work you do and register in about two minutes. We contact you when a suitable opportunity matches your profile.",
+    tilesLabel: "Choose your work type",
+    points: ["No resume needed", "Free registration", "English & हिंदी"],
+    cta: "Register for Work",
+    whatsapp: "Ask on WhatsApp",
+    waText: "Hi KAAM-CO, I am looking for work.",
+    note: "Registration does not guarantee a job.",
+  },
+
+  partner: {
+    label: "For contractors & agencies",
+    title: "Supply manpower? Become a partner.",
+    text: "Tell us your workforce categories, capacity and the locations you cover. We call to understand how you operate.",
+    points: ["Share categories and capacity", "No documents at this stage", "Verification only if we move forward"],
+    cta: "Become a Partner",
+  },
 
   form: {
     required: "required",
@@ -612,7 +643,38 @@ const hi: Dict = {
     rights: "सर्वाधिकार सुरक्षित।",
   },
 
-  mobileCta: { work: "काम के लिए रजिस्टर", workSub: undefined, need: "कामगार चाहिए" },
+  mobileCta: { work: "काम खोजें", workSub: undefined, need: "कामगार चाहिए", whatsapp: "WhatsApp" },
+
+  trust: {
+    label: "व्यवसाय KAAM-CO के साथ क्यों काम करते हैं",
+    items: [
+      { title: "बेंगलुरु में काम", text: "पूरे शहर में व्यवसायों के लिए वर्कफ़ोर्स कोऑर्डिनेशन।" },
+      { title: "हर अनुरोध की समीक्षा", text: "कॉल करने से पहले हमारी टीम हर ज़रूरत देखती है।" },
+      { title: "बजट गोपनीय", text: "कोई सार्वजनिक रेट नहीं। शर्तें सीधे तय होती हैं।" },
+      { title: "हिंदी और English", text: "कामगारों के लिए आसान, मोबाइल पर रजिस्ट्रेशन।" },
+    ],
+  },
+
+  workers: {
+    label: "कामगारों के लिए",
+    title: "काम चाहिए?",
+    sub: undefined,
+    text: "अपना काम चुनिए और लगभग दो मिनट में रजिस्टर कीजिए। आपकी प्रोफ़ाइल से मेल खाता काम मिलने पर हम संपर्क करेंगे।",
+    tilesLabel: "अपने काम का प्रकार चुनें",
+    points: ["रिज़्यूमे की ज़रूरत नहीं", "रजिस्ट्रेशन मुफ़्त", "हिंदी और English"],
+    cta: "काम के लिए रजिस्टर करें",
+    whatsapp: "WhatsApp पर पूछें",
+    waText: "नमस्ते KAAM-CO, मुझे काम चाहिए।",
+    note: "रजिस्ट्रेशन से नौकरी पक्की नहीं होती।",
+  },
+
+  partner: {
+    label: "ठेकेदारों और एजेंसियों के लिए",
+    title: "कामगार सप्लाई करते हैं? पार्टनर बनें।",
+    text: "अपनी वर्कफ़ोर्स श्रेणियाँ, क्षमता और शहर बताइए। आपके काम करने का तरीका समझने के लिए हम कॉल करते हैं।",
+    points: ["श्रेणियाँ और क्षमता बताइए", "अभी किसी दस्तावेज़ की ज़रूरत नहीं", "जाँच सिर्फ़ आगे बढ़ने पर"],
+    cta: "पार्टनर बनें",
+  },
 
   form: {
     required: "ज़रूरी",

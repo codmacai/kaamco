@@ -24,7 +24,7 @@ export default async function LegalPage({ params }: PageProps<"/legal/[slug]">) 
 
   return (
     <>
-      <header className="border-b border-line">
+      <header className="border-b border-line bg-ink">
         <div className="frame flex h-16 items-center justify-between px-5 sm:px-8 lg:h-20">
           <Link href="/" aria-label="KAAM-CO home">
             <Logo className="h-8" />
@@ -36,9 +36,9 @@ export default async function LegalPage({ params }: PageProps<"/legal/[slug]">) 
           </div>
         </div>
       </header>
-      <main id="main" className="frame min-h-[60vh] border-b border-line px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+      <main id="main" className="frame min-h-[60vh] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
         <p className="eyebrow text-accent">Legal</p>
-        <h1 className="display mt-4 text-[clamp(2.5rem,5vw,4.5rem)]">{title}</h1>
+        <h1 className="display mt-4 text-[clamp(2.25rem,4.5vw,3.75rem)] text-fg">{title}</h1>
         <p className="mt-8 max-w-xl text-fg-2">
           This {title.toLowerCase()} is being finalised and reviewed before publication. Until it is published, KAAM-CO
           uses the details you submit only to contact you about your request. For questions, call {site.contact.phone}.

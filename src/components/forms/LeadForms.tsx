@@ -84,7 +84,7 @@ function Submit({ pending, label, children }: { pending: boolean; label: string;
 function FormMessage({ state }: { state: LeadState }) {
   if (state.status !== "error" || !state.message) return null;
   return (
-    <p role="alert" className="rounded-lg border border-[#b42318]/30 bg-[#b42318]/6 px-4 py-3 text-[0.9375rem] text-fg">
+    <p role="alert" className="rounded-md border border-[#b42318]/30 bg-[#b42318]/6 px-4 py-3 text-[0.9375rem] text-fg">
       {state.message}
     </p>
   );
@@ -107,19 +107,19 @@ export function Success({
   useEffect(() => heading.current?.focus(), []);
   return (
     <div role="status" className="flex flex-col items-start gap-6 py-2">
-      <span className="grid size-14 place-items-center rounded-full bg-teal text-snow shadow-card">
-        <Check aria-hidden className="size-6" strokeWidth={2.5} />
+      <span className="grid size-11 place-items-center rounded-full bg-teal-soft text-accent">
+        <Check aria-hidden className="size-5" strokeWidth={2.5} />
       </span>
       <div>
-        <h3 ref={heading} tabIndex={-1} className="font-display text-2xl font-semibold leading-snug text-fg outline-none">
+        <h3 ref={heading} tabIndex={-1} className="display text-2xl leading-snug text-fg outline-none">
           {copy.title}
         </h3>
         <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-fg-2">{copy.body}</p>
       </div>
 
-      <div className="w-full rounded-xl border border-teal/25 bg-teal-soft p-4">
-        <p className="eyebrow text-fg-3">{t.ref}</p>
-        <p className="mt-1 font-display text-2xl font-semibold tracking-wider text-accent">{state.ref}</p>
+      <div className="w-full border-y border-line py-4">
+        <p className="eyebrow">{t.ref}</p>
+        <p className="mt-1 text-2xl font-semibold tracking-wide tabular-nums text-fg">{state.ref}</p>
       </div>
 
       <div className="w-full">
@@ -145,7 +145,7 @@ export function Success({
       <button
         type="button"
         onClick={onReset}
-        className="min-h-11 text-[0.9375rem] font-semibold text-accent underline underline-offset-4 hover:text-fg"
+        className="link min-h-11 text-[0.9375rem] font-medium text-fg"
       >
         {t.another}
       </button>
@@ -212,7 +212,7 @@ function TwoStep({
         <ol className="grid grid-cols-2 gap-2" aria-label={dict[lang].formView.progress}>
           {steps.map((s, i) => (
             <li key={s.title} aria-current={step === i ? "step" : undefined}>
-              <span className={`block h-1.5 rounded-full ${step >= i ? "bg-teal" : "bg-ink-3"}`} />
+              <span className={`block h-0.5 ${step >= i ? "bg-fg" : "bg-ink-3"}`} />
               <span className={`mt-2 block text-[0.8125rem] ${step === i ? "font-semibold text-fg" : "text-fg-3"}`}>
                 {d.stepOf(i + 1)} · {s.title}
               </span>
@@ -265,7 +265,7 @@ function TwoStep({
               <button
                 type="button"
                 onClick={() => setStep(0)}
-                className="inline-flex min-h-12 items-center justify-center gap-2 text-[0.9375rem] font-semibold text-fg-2 hover:text-fg"
+                className="inline-flex min-h-12 items-center justify-center gap-2 text-[0.9375rem] font-medium text-fg-2 hover:text-fg"
               >
                 <ArrowLeft aria-hidden className="size-4" /> {d.back}
               </button>
@@ -374,14 +374,14 @@ export function CompanyForm({ lang, onReset }: FormProps) {
                     value="yes"
                     checked={flexible}
                     onChange={(ev) => setFlexible(ev.target.checked)}
-                    className="size-5 accent-[var(--color-teal)]"
+                    className="size-5 accent-[var(--color-navy)]"
                   />
                   {c.flexible}
                 </label>
               </div>
               <Input name="budget" type="number" min={1} step={1} inputMode="numeric" label={c.budget} required error={e.budget} />
               <Select name="budgetUnit" label={c.budgetUnit} options={d.options.budgetUnit} required error={e.budgetUnit} />
-              <p className="-mt-2 text-[0.8125rem] leading-relaxed text-fg-3 sm:col-span-2">🔒 {c.budgetHelp}</p>
+              <p className="-mt-2 text-[0.8125rem] leading-relaxed text-fg-3 sm:col-span-2">{c.budgetHelp}</p>
               <Textarea name="shift" label={c.shift} placeholder={c.shiftPh} className="sm:col-span-2" />
               <Textarea name="notes" label={c.notes} className="sm:col-span-2" />
             </FieldGrid>

@@ -1,13 +1,15 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, Lightbulb, MapPin, Minus, Phone, Plus } from "lucide-react";
+import { ArrowRight, Phone, Plus } from "lucide-react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MobileCta from "@/components/MobileCta";
 import { servicePhotos } from "@/components/Services";
 import { servicePages, site } from "@/content/site";
+import "@/styles/register.css";
 
 export function generateStaticParams() {
   return servicePages.map((p) => ({ slug: p.slug }));
@@ -57,11 +59,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <Header lang="en" />
       <main id="main">
         {/* ── hero ─────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-ink-2">
-          <div aria-hidden className="dots pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_75%)]" />
-          <div className="frame relative grid gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-14 lg:px-12 lg:py-20">
-            <div>
-              <nav aria-label="Breadcrumb" className="text-[0.875rem] text-fg-3">
+        <section className="bg-ink">
+          <div className="frame grid gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:px-12 lg:pb-24 lg:pt-16">
+            <div className="lg:col-span-6">
+              <nav aria-label="Breadcrumb" className="text-sm text-fg-3">
                 <Link href="/" className="hover:text-fg">
                   Home
                 </Link>
@@ -72,9 +73,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <span className="mx-2">/</span>
                 <span className="text-fg-2">{page.title}</span>
               </nav>
-              <h1 className="display mt-5 text-[clamp(2.125rem,4.2vw,3.5rem)] text-fg">{page.h1}</h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-fg-2">{page.summary}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <h1 className="rv display mt-6 text-[clamp(2.25rem,4vw,3.25rem)] text-fg">{page.h1}</h1>
+              <p className="rv mt-5 max-w-xl text-lg leading-relaxed text-fg-2" style={{ "--d": "0.06s" } as CSSProperties}>
+                {page.summary}
+              </p>
+              <div className="rv mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style={{ "--d": "0.12s" } as CSSProperties}>
                 <Link href={requestHref} className="btn btn-cta">
                   Request {page.title} staff <ArrowRight aria-hidden className="size-4" />
                 </Link>
@@ -82,9 +85,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   <Phone aria-hidden className="size-4" /> Call {site.contact.phone}
                 </a>
               </div>
-              <p className="mt-5 text-[0.875rem] text-fg-3">No public rates — share a confidential budget in the form.</p>
+              <p className="mt-5 text-sm text-fg-3">No public rates — share a confidential budget in the form.</p>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink-3 shadow-lift">
+            <div
+              className="rv relative aspect-[4/3] overflow-hidden rounded-lg bg-ink-3 lg:col-span-6"
+              style={{ "--d": "0.1s" } as CSSProperties}
+            >
               <Image
                 src={servicePhotos[i]}
                 alt={`${page.title} — illustrative photo`}
@@ -100,104 +106,100 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
         {/* ── scope / use case / coverage ──────────── */}
         <section aria-labelledby="scope-title" className="bg-ink">
-          <div className="frame grid gap-5 px-5 py-14 sm:px-8 lg:grid-cols-3 lg:gap-6 lg:px-12 lg:py-20">
-            <div className="card p-6 lg:p-8">
-              <h2 id="scope-title" className="eyebrow text-accent">
-                Service scope
-              </h2>
-              <ul className="mt-5 grid gap-3">
-                {page.scope.map((item) => (
-                  <li key={item} className="flex gap-3 text-base text-fg">
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-teal text-snow">
-                      <Check aria-hidden className="size-3" strokeWidth={3} />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 flex gap-3 border-t border-line pt-5 text-[0.9375rem] text-fg-2">
-                <Minus aria-hidden className="mt-1 size-4 shrink-0 text-fg-3" />
-                {page.notIncluded}
-              </p>
-            </div>
-            <div className="card p-6 lg:p-8">
-              <h2 className="eyebrow flex items-center gap-2 text-accent">
-                <Lightbulb aria-hidden className="size-4" /> Example use case
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-fg">{page.useCase}</p>
-            </div>
-            <div className="rounded-2xl bg-navy p-6 text-snow lg:p-8">
-              <h2 className="eyebrow text-teal-light">Location coverage</h2>
-              <p className="mt-5 flex items-center gap-2 font-display text-2xl font-bold">
-                <MapPin aria-hidden className="size-5 text-teal-light" /> {site.city}
-              </p>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-snow/75">
-                We currently operate in Bengaluru. For other locations, tell us in the form and we&rsquo;ll confirm honestly
-                whether we can support it.
-              </p>
+          <div className="frame px-5 sm:px-8 lg:px-12">
+            <div data-stagger className="grid gap-12 border-t border-line py-16 lg:grid-cols-3 lg:gap-8 lg:py-24">
+              <div>
+                <h2 id="scope-title" className="eyebrow">
+                  Service scope
+                </h2>
+                <ul className="mt-5 border-t border-line">
+                  {page.scope.map((item) => (
+                    <li key={item} className="border-b border-line py-3 text-base text-fg">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-[0.9375rem] leading-relaxed text-fg-3">{page.notIncluded}</p>
+              </div>
+              <div>
+                <h2 className="eyebrow">Example use case</h2>
+                <p className="mt-5 text-xl leading-relaxed text-fg">{page.useCase}</p>
+              </div>
+              <div className="rounded-lg bg-ink-2 p-6 lg:p-8">
+                <h2 className="eyebrow">Location coverage</h2>
+                <p className="mt-4 flex items-center gap-2.5 text-2xl font-semibold text-fg">
+                  <span aria-hidden className="size-2 rounded-full bg-teal" /> {site.city}
+                </p>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-fg-2">
+                  We currently operate in Bengaluru. For other locations, tell us in the form and we&rsquo;ll confirm honestly
+                  whether we can support it.
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ── process ─────────────────────────────── */}
-        <section aria-labelledby="how-title" className="bg-ink-2">
-          <div className="frame px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
-            <h2 id="how-title" className="display text-[clamp(1.75rem,3vw,2.5rem)] text-fg">
-              How a request works
-            </h2>
-            <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((step, n) => (
-                <li key={step} className="card p-6">
-                  <span className="grid size-10 place-items-center rounded-full bg-teal font-display font-bold text-snow">{n + 1}</span>
-                  <p className="mt-4 text-base leading-relaxed text-fg">{step}</p>
-                </li>
-              ))}
-            </ol>
+        <section aria-labelledby="how-title" className="bg-ink">
+          <div className="frame px-5 sm:px-8 lg:px-12">
+            <div className="border-t border-line py-16 lg:py-24">
+              <h2 id="how-title" data-reveal className="display text-[clamp(1.75rem,3vw,2.5rem)] text-fg">
+                How a request works
+              </h2>
+              <ol data-stagger className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                {STEPS.map((step, n) => (
+                  <li key={step} className="border-t border-fg pt-5">
+                    <span className="text-sm font-medium tabular-nums text-fg-3">{String(n + 1).padStart(2, "0")}</span>
+                    <p className="mt-8 text-base leading-relaxed text-fg">{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </section>
 
         {/* ── FAQ ─────────────────────────────────── */}
         <section aria-labelledby="faq-title" className="bg-ink">
-          <div className="frame px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
-            <h2 id="faq-title" className="display text-[clamp(1.75rem,3vw,2.5rem)] text-fg">
-              Questions
-            </h2>
-            <div className="mt-8 grid gap-3">
-              {page.faqs.map((f) => (
-                <details key={f.q} className="card group overflow-hidden open:border-teal/40">
-                  <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 px-5 py-4 hover:bg-ink-2 sm:px-6 [&::-webkit-details-marker]:hidden">
-                    <h3 className="flex-1 font-display text-lg font-bold text-fg">{f.q}</h3>
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink-2 text-fg-2 transition-colors group-open:bg-teal group-open:text-snow">
-                      <Plus aria-hidden className="size-4 transition-transform group-open:rotate-45" />
-                    </span>
-                  </summary>
-                  <p className="max-w-3xl px-5 pb-5 text-base leading-relaxed text-fg-2 sm:px-6">{f.a}</p>
-                </details>
-              ))}
+          <div className="frame px-5 sm:px-8 lg:px-12">
+            <div className="grid gap-10 border-t border-line py-16 lg:grid-cols-12 lg:gap-8 lg:py-24">
+              <h2 id="faq-title" data-reveal className="display text-[clamp(1.75rem,3vw,2.5rem)] text-fg lg:col-span-4">
+                Questions
+              </h2>
+              <div data-stagger className="border-t border-line lg:col-span-7 lg:col-start-6">
+                {page.faqs.map((f) => (
+                  <details key={f.q} className="group border-b border-line">
+                    <summary className="flex min-h-16 cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                      <h3 className="text-lg font-medium leading-snug text-fg">{f.q}</h3>
+                      <Plus aria-hidden className="mt-1 size-5 shrink-0 text-fg-3 transition-transform duration-300 group-open:rotate-45" />
+                    </summary>
+                    <p className="max-w-2xl pb-6 pr-10 text-base leading-relaxed text-fg-2">{f.a}</p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* ── closing CTA ─────────────────────────── */}
         <section aria-labelledby="cta-title" className="bg-ink px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
-          <div className="frame overflow-hidden rounded-3xl bg-navy text-snow">
-            <div className="flex flex-col gap-6 p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-14">
+          <div data-reveal className="frame rounded-lg bg-navy text-snow">
+            <div className="flex flex-col gap-6 p-7 sm:p-10 lg:flex-row lg:items-end lg:justify-between lg:p-14">
               <div>
                 <h2 id="cta-title" className="display text-[clamp(1.75rem,3vw,2.5rem)]">
                   Your requirement. Our coordination.
                 </h2>
-                <p className="mt-3 max-w-xl text-base text-snow/75">Takes about two minutes. You get a reference ID straight away.</p>
+                <p className="mt-3 max-w-xl text-base text-snow/70">Takes about two minutes. You get a reference ID straight away.</p>
               </div>
               <Link href={requestHref} className="btn btn-cta shrink-0">
                 Send Workforce Requirement <ArrowRight aria-hidden className="size-4" />
               </Link>
             </div>
-            <div className="border-t border-white/10 px-7 py-6 sm:px-10 lg:px-14">
-              <p className="eyebrow text-teal-light">Other services</p>
-              <ul className="mt-4 flex flex-wrap gap-2">
+            <div className="flex flex-col gap-3 border-t border-white/10 px-7 py-6 sm:flex-row sm:items-baseline sm:gap-6 sm:px-10 lg:px-14">
+              <p className="text-sm text-snow/55">Other services</p>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2">
                 {others.map((o) => (
                   <li key={o.slug}>
-                    <Link href={`/services/${o.slug}`} className="btn btn-light min-h-11 px-4 text-[0.875rem] font-semibold">
+                    <Link href={`/services/${o.slug}`} className="text-[0.9375rem] text-snow/85 underline decoration-white/30 underline-offset-4 hover:decoration-white">
                       {o.title}
                     </Link>
                   </li>

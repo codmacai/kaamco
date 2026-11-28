@@ -2,19 +2,19 @@
    Entrance motion — subtle fade-ups only (keeps the page fast).
    ================================================================== */
 
-.kc-stage {
+:root {
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .rv,
 .fv {
-  animation: kc-rise 0.6s var(--ease-out) both;
+  animation: kc-rise 0.7s var(--ease-out) both;
   animation-delay: var(--d, 0s);
 }
 @keyframes kc-rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;

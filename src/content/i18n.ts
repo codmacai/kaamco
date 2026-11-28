@@ -211,7 +211,7 @@ const en = {
 
   faq: {
     label: "FAQs",
-    title: "Questions, answered",
+    title: "Common questions",
     items: [
       {
         q: "How soon will someone contact me?",
@@ -242,7 +242,7 @@ const en = {
 
   contact: {
     label: "Contact",
-    title: ["Let’s talk", "workforce"],
+    title: ["Talk to", "our team"],
     phone: "Phone & WhatsApp",
     call: "Call",
     email: "Email",
@@ -268,7 +268,7 @@ const en = {
       { title: "Operating in Bengaluru", text: "Workforce coordination for businesses across the city." },
       { title: "Every request reviewed", text: "Our team checks each requirement before we call you." },
       { title: "Budget kept confidential", text: "No public rates. Terms are discussed directly." },
-      { title: "English & हिंदी", text: "Simple, mobile-first registration for workers." },
+      { title: "English & हिंदी", text: "Workers can register in a few minutes on their phone." },
     ],
   },
 
@@ -594,7 +594,7 @@ const hi: Dict = {
 
   faq: {
     label: "सवाल-जवाब",
-    title: "आपके सवाल, हमारे जवाब",
+    title: "आम सवाल",
     items: [
       {
         q: "मुझसे कितनी जल्दी संपर्क होगा?",
@@ -625,7 +625,7 @@ const hi: Dict = {
 
   contact: {
     label: "संपर्क",
-    title: ["आइए, कामगारों की", "बात करें"],
+    title: ["हमारी टीम से", "बात करें"],
     phone: "फ़ोन और WhatsApp",
     call: "कॉल करें",
     email: "ईमेल",

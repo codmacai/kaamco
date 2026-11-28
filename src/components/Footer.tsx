@@ -1,56 +1,54 @@
 import Link from "next/link";
-import { Phone } from "lucide-react";
 import { dict, lp, type Lang } from "@/content/i18n";
 import { legalPages, servicePages, site } from "@/content/site";
-import { WhatsAppIcon } from "./icons";
 import Logo from "./Logo";
 
 export default function Footer({ lang }: { lang: Lang }) {
   const t = dict[lang];
   const tel = `tel:${site.contact.phone.replace(/\s/g, "")}`;
+  const linkCls = "text-[0.9375rem] text-snow/80 transition-colors hover:text-snow";
   return (
-    <footer className="bg-navy pb-20 text-snow/75 xl:pb-0">
-      <div className="frame grid gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:px-12 lg:py-16">
-        <div>
+    <footer className="bg-navy pb-20 text-snow/70 xl:pb-0">
+      <div className="frame grid gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:py-20">
+        <div className="lg:col-span-5">
           <Logo onDark className="h-10" />
-          <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed">{t.footer.blurb}</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <a href={tel} className="btn btn-light min-h-11 px-4 text-[0.875rem]">
-              <Phone aria-hidden className="size-4" /> {site.contact.phone}
-            </a>
-            <a
-              href={`https://wa.me/${site.contact.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-light min-h-11 px-4 text-[0.875rem]"
-            >
-              <WhatsAppIcon className="size-4" /> WhatsApp
-            </a>
-          </div>
-          <p className="mt-4 text-sm">
-            {site.city}, {site.region}
-          </p>
+          <p className="mt-6 max-w-xs text-[0.9375rem] leading-relaxed">{t.footer.blurb}</p>
+          <ul className="mt-6 grid gap-2">
+            <li>
+              <a href={tel} className={linkCls}>
+                {site.contact.phone}
+              </a>
+            </li>
+            <li>
+              <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                WhatsApp
+              </a>
+            </li>
+            <li className="text-[0.9375rem]">
+              {site.city}, {site.region}
+            </li>
+          </ul>
         </div>
-        <nav aria-label="Footer">
-          <p className="eyebrow text-teal-light">{t.footer.explore}</p>
+        <nav aria-label="Footer" className="lg:col-span-2">
+          <p className="text-sm text-snow/50">{t.footer.explore}</p>
           <ul className="mt-4 grid gap-2.5">
             {t.nav.map((n) => (
               <li key={n.href}>
-                <Link href={lp(n.href, lang)} className="text-sm transition-colors hover:text-snow">
+                <Link href={lp(n.href, lang)} className={linkCls}>
                   {n.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <nav aria-label={t.footer.services}>
-          <p className="eyebrow text-teal-light">{t.footer.services}</p>
+        <nav aria-label={t.footer.services} className="lg:col-span-3">
+          <p className="text-sm text-snow/50">{t.footer.services}</p>
           <ul className="mt-4 grid gap-2.5">
             {servicePages.map((p, i) => (
               <li key={p.slug}>
                 <Link
                   href={lang === "en" ? `/services/${p.slug}` : lp(`/register?category=${encodeURIComponent(p.category)}#need-manpower`, lang)}
-                  className="text-sm transition-colors hover:text-snow"
+                  className={linkCls}
                 >
                   {t.services.items[i].title}
                 </Link>
@@ -58,12 +56,12 @@ export default function Footer({ lang }: { lang: Lang }) {
             ))}
           </ul>
         </nav>
-        <div>
-          <p className="eyebrow text-teal-light">{t.footer.legal}</p>
+        <div className="lg:col-span-2">
+          <p className="text-sm text-snow/50">{t.footer.legal}</p>
           <ul className="mt-4 grid gap-2.5">
             {Object.entries(legalPages).map(([slug, title]) => (
               <li key={slug}>
-                <Link href={`/legal/${slug}`} className="text-sm transition-colors hover:text-snow">
+                <Link href={`/legal/${slug}`} className={linkCls}>
                   {title}
                 </Link>
               </li>
@@ -72,12 +70,12 @@ export default function Footer({ lang }: { lang: Lang }) {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="frame flex flex-col gap-2 px-5 py-6 text-xs text-snow/60 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+      <div className="frame px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-snow/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © 2026 {site.name}. {t.footer.rights}
           </p>
-          <p className="eyebrow text-snow/60">{site.tagline}</p>
+          <p>{site.tagline}</p>
         </div>
       </div>
     </footer>

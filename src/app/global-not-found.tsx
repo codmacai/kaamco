@@ -11,7 +11,7 @@ export default function GlobalNotFound() {
     <html lang="en-IN" data-theme="light" className={`${fontVars} antialiased`}>
       <body className="grid min-h-dvh place-items-center bg-ink px-5">
         <main className="max-w-md text-center">
-          <p className="eyebrow text-accent">404</p>
+          <p className="eyebrow">404</p>
           <h1 className="display mt-4 text-5xl text-fg">Page not found</h1>
           <p className="mt-4 text-base text-fg-2">The page you are looking for does not exist.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">

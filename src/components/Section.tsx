@@ -6,30 +6,53 @@ type Props = {
   title: ReactNode | string[];
   intro?: ReactNode;
   children: ReactNode;
-  /** white (default) or the soft grey band, alternated down the page */
-  tone?: "white" | "soft";
+  /**
+   * stack: heading row on top, content full width below.
+   * split: heading in a left column (sticky on desktop), content on the right.
+   */
+  layout?: "stack" | "split";
+  /** extra content under the heading in the split layout (e.g. contact details) */
+  side?: ReactNode;
   className?: string;
 };
 
-/** Shared section skeleton: teal label, navy heading, optional intro on the right. */
-export default function Section({ id, label, title, intro, children, tone = "white", className = "" }: Props) {
+/** Shared section skeleton: hairline rule, quiet label, navy heading. */
+export default function Section({ id, label, title, intro, children, layout = "stack", side, className = "" }: Props) {
   const headingId = `${id}-title`;
+  const heading = (
+    <>
+      <p className="eyebrow">{label}</p>
+      <h2 id={headingId} className="display mt-3 text-[clamp(1.875rem,3.4vw,2.75rem)] text-fg">
+        {Array.isArray(title) ? title.join(" ") : title}
+      </h2>
+    </>
+  );
+
   return (
-    <section id={id} aria-labelledby={headingId} className={`${tone === "soft" ? "bg-ink-2" : "bg-ink"} ${className}`}>
-      <div className="frame px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-          <div>
-            <p className="eyebrow flex items-center gap-3 text-accent">
-              <span aria-hidden className="h-0.5 w-8 rounded-full bg-teal" />
-              {label}
-            </p>
-            <h2 id={headingId} className="display mt-4 text-[clamp(2rem,3.6vw,3rem)] text-fg">
-              {Array.isArray(title) ? title.join(" ") : title}
-            </h2>
-          </div>
-          {intro && <div className="max-w-md text-base leading-relaxed text-fg-2">{intro}</div>}
+    <section id={id} aria-labelledby={headingId} className={`bg-ink ${className}`}>
+      <div className="frame px-5 sm:px-8 lg:px-12">
+        <div className="border-t border-line py-16 lg:py-28">
+          {layout === "split" ? (
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+              <div className="lg:col-span-4">
+                <div data-reveal className="lg:sticky lg:top-28">
+                  {heading}
+                  {intro && <p className="mt-5 max-w-sm text-base leading-relaxed text-fg-2">{intro}</p>}
+                  {side}
+                </div>
+              </div>
+              <div className="lg:col-span-7 lg:col-start-6">{children}</div>
+            </div>
+          ) : (
+            <>
+              <div data-reveal className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+                <div className="lg:col-span-7">{heading}</div>
+                {intro && <p className="max-w-md text-base leading-relaxed text-fg-2 lg:col-span-4 lg:col-start-9">{intro}</p>}
+              </div>
+              <div className="mt-12 lg:mt-16">{children}</div>
+            </>
+          )}
         </div>
-        <div className="mt-10 lg:mt-14">{children}</div>
       </div>
     </section>
   );

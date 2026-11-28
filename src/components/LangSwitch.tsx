@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Languages } from "lucide-react";
 import type { Lang } from "@/content/i18n";
 import { dict } from "@/content/i18n";
 
@@ -20,9 +19,8 @@ export default function LangSwitch({ lang, className = "" }: { lang: Lang; class
         e.preventDefault();
         window.location.assign(target + window.location.hash);
       }}
-      className={`inline-flex h-10 items-center gap-1.5 rounded-lg border border-line-strong bg-ink px-3 text-[0.875rem] font-semibold text-fg transition-colors hover:border-teal hover:text-accent ${className}`}
+      className={`inline-flex h-10 items-center rounded-md border border-line-strong px-3 text-[0.875rem] font-medium text-fg transition-colors hover:border-fg ${className}`}
     >
-      <Languages aria-hidden className="size-4 text-accent" strokeWidth={2} />
       {t.label}
     </a>
   );

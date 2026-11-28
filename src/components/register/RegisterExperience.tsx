@@ -80,8 +80,8 @@ export default function RegisterExperience({ lang }: { lang: Lang }) {
 
   return (
     <div className="kc-stage flex min-h-dvh flex-col overflow-x-clip bg-ink">
-      <header className="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur-md">
-        <div className="flex h-16 items-center justify-between gap-4 px-5 sm:px-8 lg:h-20 lg:px-10">
+      <header className="sticky top-0 z-50 border-b border-line bg-ink/95 backdrop-blur">
+        <div className="flex h-16 items-center justify-between gap-4 px-5 sm:px-8 lg:h-[4.5rem] lg:px-12">
           {view === "choose" ? (
             <span className="flex items-center">
               <Logo className="h-8 lg:h-9" />
@@ -106,12 +106,12 @@ export default function RegisterExperience({ lang }: { lang: Lang }) {
       {path ? (
         <FormView key={path.key} lang={lang} path={path} onBack={back} />
       ) : (
-        <div className="kc-chooser flex-1 bg-ink-2">
+        <div className="kc-chooser flex-1 bg-ink">
           <Chooser lang={lang} onChoose={choose} />
         </div>
       )}
 
-      <footer className="flex flex-col gap-2 border-t border-line px-5 py-5 text-xs text-fg-3 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+      <footer className="flex flex-col gap-2 border-t border-line px-5 py-5 text-sm text-fg-3 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
         <p>© 2026 KAAM-CO · {t.rights}</p>
         <nav aria-label="Legal" className="flex gap-5">
           <Link href="/legal/privacy" className="hover:text-fg">

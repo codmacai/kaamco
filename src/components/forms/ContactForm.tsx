@@ -25,7 +25,7 @@ function Form({ lang, onReset }: { lang: Lang; onReset: () => void }) {
           <Consent error={e.consent} />
         </div>
         {state.status === "error" && state.message && (
-          <p role="alert" className="rounded-lg border border-[#b42318]/30 bg-[#b42318]/6 px-4 py-3 text-[0.9375rem] text-fg sm:col-span-2">
+          <p role="alert" className="rounded-md border border-[#b42318]/30 bg-[#b42318]/6 px-4 py-3 text-[0.9375rem] text-fg sm:col-span-2">
             {state.message}
           </p>
         )}

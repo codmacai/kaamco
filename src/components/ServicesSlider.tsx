@@ -23,13 +23,11 @@ export default function ServicesSlider({ slides, linkLabel, prev, next }: { slid
         className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:-mr-[max(3rem,calc((100vw-80rem)/2+3rem))] lg:ml-0 lg:gap-6 lg:scroll-pl-0 lg:pl-0 lg:pr-12 [&::-webkit-scrollbar]:hidden"
       >
         {slides.map((s) => (
-          <li key={s.href} data-fade className="w-[84%] shrink-0 snap-start sm:w-[58%] lg:w-[40%]">
+          <li key={s.href} data-fade className="w-[80%] shrink-0 snap-start last:snap-end sm:w-[58%] lg:w-[40%]">
             <Link href={s.href} className="group block">
-              <h3 className="flex items-baseline gap-3 text-2xl tracking-tight text-fg lg:text-[1.75rem]">
-                <span className="text-sm tabular-nums text-fg-3">{s.n}</span>
-                {s.title}
-              </h3>
-              <div data-img className="relative mt-4 aspect-[4/3] overflow-hidden rounded-2xl bg-ink-3">
+              <span className="block text-sm tabular-nums text-fg-3">{s.n}</span>
+              <h3 className="mt-1 truncate text-xl tracking-tight text-fg sm:text-2xl lg:text-[1.75rem]">{s.title}</h3>
+              <div data-img className="relative mt-3 aspect-[4/3] overflow-hidden rounded-2xl bg-ink-3">
                 <Image src={s.image} alt={s.alt} fill placeholder="blur" sizes="(min-width: 1024px) 40vw, 85vw" className="object-cover" />
               </div>
               <p className="mt-4 max-w-md text-[0.9375rem] leading-relaxed text-fg-2">{s.text}</p>
@@ -38,7 +36,7 @@ export default function ServicesSlider({ slides, linkLabel, prev, next }: { slid
           </li>
         ))}
       </ul>
-      <div className="mt-8 flex gap-2">
+      <div className="mt-6 flex justify-end gap-2 sm:mt-8 sm:justify-start">
         <button type="button" onClick={() => move(-1)} aria-label={prev} className="grid size-12 place-items-center rounded-full bg-ink text-fg transition-colors hover:bg-navy hover:text-snow">
           <ArrowLeft aria-hidden className="size-5" />
         </button>

@@ -10,8 +10,8 @@ export default function Footer({ lang }: { lang: Lang }) {
   const linkCls = "text-[0.9375rem] text-snow/80 transition-colors hover:text-snow";
   return (
     <footer className="overflow-hidden rounded-t-[1.25rem] bg-navy pb-20 text-snow/70 lg:pb-0">
-      <div className="frame grid gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:py-20">
-        <div className="lg:col-span-5">
+      <div className="frame grid grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 sm:px-8 md:gap-12 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:py-20">
+        <div className="col-span-2 lg:col-span-5">
           <Logo onDark className="h-10" />
           <p className="mt-6 max-w-xs text-[0.9375rem] leading-relaxed">{t.footer.blurb}</p>
           <ul className="mt-6 grid gap-2">

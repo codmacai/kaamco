@@ -21,9 +21,9 @@ export default function Stats({ lang }: { lang: Lang }) {
             {a.p2}
           </p>
 
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+          <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 lg:mt-20 lg:grid-cols-4">
             {s.items.map((it, i) => (
-              <li key={it.label} data-fade className="bg-navy p-6 lg:p-8" style={{ "--d": `${i * 0.08}s` } as CSSProperties}>
+              <li key={it.label} data-fade className="bg-navy p-4 sm:p-6 lg:p-8" style={{ "--d": `${i * 0.08}s` } as CSSProperties}>
                 <p className="flex items-center gap-2 text-sm text-snow/50">
                   <span aria-hidden className="size-1.5 rounded-full bg-cta" />({String(i + 1).padStart(2, "0")})
                 </p>
@@ -31,10 +31,10 @@ export default function Stats({ lang }: { lang: Lang }) {
                   to={it.n}
                   prefix={it.prefix}
                   suffix={it.suffix}
-                  className="mt-8 text-[clamp(3rem,5vw,4.5rem)] font-normal leading-none tracking-[-0.04em]"
+                  className="mt-5 text-[clamp(2.5rem,5vw,4.5rem)] sm:mt-8 font-normal leading-none tracking-[-0.04em]"
                 />
-                <p className="mt-6 text-lg">{it.label}</p>
-                <p className="mt-1 text-[0.9375rem] leading-relaxed text-snow/60">{it.text}</p>
+                <p className="mt-4 text-base sm:mt-6 sm:text-lg">{it.label}</p>
+                <p className="mt-1 text-[0.8125rem] leading-relaxed text-snow/60 sm:text-[0.9375rem]">{it.text}</p>
               </li>
             ))}
           </ul>

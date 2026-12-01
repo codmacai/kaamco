@@ -17,16 +17,16 @@ export default function Contact({ lang }: { lang: Lang }) {
   ];
 
   const details = (
-    <div className="mt-10">
+    <div data-fade className="mt-10">
       <p className="eyebrow">{t.phone}</p>
-      <a href={tel} className="mt-2 block text-[1.75rem] font-semibold tracking-tight text-fg hover:text-cta">
+      <a href={tel} className="mt-2 block text-[2rem] tracking-tight text-fg hover:text-cta">
         {phone}
       </a>
       <div className="mt-5 flex flex-wrap gap-2">
-        <a href={tel} className="btn btn-outline min-h-11 px-4 text-[0.875rem]">
+        <a href={tel} className="btn btn-white min-h-11 px-5 text-[0.875rem]">
           <Phone aria-hidden className="size-4" /> {t.call}
         </a>
-        <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline min-h-11 px-4 text-[0.875rem]">
+        <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-white min-h-11 px-5 text-[0.875rem]">
           <WhatsAppIcon className="size-4 text-whatsapp" /> WhatsApp
         </a>
       </div>
@@ -42,8 +42,8 @@ export default function Contact({ lang }: { lang: Lang }) {
   );
 
   return (
-    <Section id="contact" label={t.label} title={t.title} layout="split" side={details}>
-      <div data-reveal className="rounded-lg bg-ink-2 p-5 sm:p-8 lg:p-10">
+    <Section id="contact" n="07" label={t.label} title={t.title} layout="side" side={details}>
+      <div data-fade className="card p-5 sm:p-8 lg:p-10">
         <ContactForm lang={lang} />
       </div>
     </Section>

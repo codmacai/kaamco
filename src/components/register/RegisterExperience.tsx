@@ -79,8 +79,8 @@ export default function RegisterExperience({ lang }: { lang: Lang }) {
   const path = view === "choose" ? null : getPaths(lang).find((p) => p.key === view)!;
 
   return (
-    <div className="kc-stage flex min-h-dvh flex-col overflow-x-clip bg-ink">
-      <header className="sticky top-0 z-50 border-b border-line bg-ink/95 backdrop-blur">
+    <div className="kc-stage flex min-h-dvh flex-col overflow-x-clip bg-canvas">
+      <header className="sticky top-0 z-50 bg-canvas/90 backdrop-blur">
         <div className="flex h-16 items-center justify-between gap-4 px-5 sm:px-8 lg:h-[4.5rem] lg:px-12">
           {view === "choose" ? (
             <span className="flex items-center">
@@ -106,7 +106,7 @@ export default function RegisterExperience({ lang }: { lang: Lang }) {
       {path ? (
         <FormView key={path.key} lang={lang} path={path} onBack={back} />
       ) : (
-        <div className="kc-chooser flex-1 bg-ink">
+        <div className="kc-chooser flex-1 bg-canvas pb-12">
           <Chooser lang={lang} onChoose={choose} />
         </div>
       )}

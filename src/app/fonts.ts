@@ -1,7 +1,7 @@
 import { IBM_Plex_Sans, IBM_Plex_Sans_Devanagari } from "next/font/google";
 
-// One type family for both languages: IBM Plex Sans and its matching Devanagari cut.
-// Self-hosted at build time by next/font: no external requests, no layout shift.
+// Corporate type: IBM Plex Sans for English and its matching Devanagari cut for Hindi,
+// so both languages read as one family. Self-hosted at build time by next/font.
 export const plex = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-plex", display: "swap" });
 export const plexHindi = IBM_Plex_Sans_Devanagari({
   subsets: ["devanagari"],

@@ -1,16 +1,18 @@
 import { dict, type Lang } from "@/content/i18n";
 import { site } from "@/content/site";
-import About from "./About";
 import Contact from "./Contact";
+import CtaBand from "./CtaBand";
 import Faq from "./Faq";
 import Footer from "./Footer";
 import Header from "./Header";
 import HomeHero from "./HomeHero";
 import MobileCta from "./MobileCta";
+import Motion from "./Motion";
 import Process from "./Process";
 import Services from "./Services";
-import TrustStrip from "./TrustStrip";
+import Stats from "./Stats";
 import WorkersPartners from "./WorkersPartners";
+import Why from "./Why";
 
 export default function HomePage({ lang }: { lang: Lang }) {
   const t = dict[lang];
@@ -67,18 +69,20 @@ export default function HomePage({ lang }: { lang: Lang }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Header lang={lang} />
-      <main id="main">
+      <main id="main" data-lenis className="overflow-x-clip">
         <HomeHero lang={lang} />
-        <TrustStrip lang={lang} />
-        <Services lang={lang} />
-        <WorkersPartners lang={lang} />
+        <Why lang={lang} />
         <Process lang={lang} />
-        <About lang={lang} />
+        <Services lang={lang} />
+        <Stats lang={lang} />
+        <WorkersPartners lang={lang} />
         <Faq lang={lang} />
         <Contact lang={lang} />
+        <CtaBand lang={lang} />
       </main>
       <Footer lang={lang} />
       <MobileCta lang={lang} />
+      <Motion />
     </>
   );
 }

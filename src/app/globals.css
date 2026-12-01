@@ -4,31 +4,31 @@
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 /* ------------------------------------------------------------------
-   KAAM-CO design tokens — modern minimal
-   White canvas, navy type, hairline rules. Orange is reserved for the
-   main actions; teal appears only in small details (links, focus, status).
+   KAAM-CO design tokens
+   Soft sage canvas, white rounded cards, navy panels and type,
+   orange pill buttons for the main actions.
 
-     ink / ink-2 / ink-3  white → off-white panel → muted fill
-     fg / fg-2 / fg-3     navy text, strong → muted (all AA on white)
-     line / line-strong   hairlines
-     accent               teal used as TEXT (AA on white)
+     canvas               page background
+     ink / ink-2 / ink-3  white cards & fields → off-white pill → muted fill
+     fg / fg-2 / fg-3     navy text, strong → muted (AA on canvas and white)
      cta / cta-deep       orange buttons, white text (AA)
      navy / night / snow  dark panels, photo overlays, text on dark
 ------------------------------------------------------------------- */
 @theme {
+  --color-canvas: #e6eae3;
   --color-ink: #ffffff;
-  --color-ink-2: #f5f6f8;
-  --color-ink-3: #e9ecf0;
+  --color-ink-2: #f6f7f3;
+  --color-ink-3: #dde2da;
   --color-fg: #0b1f3a;
-  --color-fg-2: #46566b;
-  --color-fg-3: #5d6b7e;
+  --color-fg-2: #3f4b5c;
+  --color-fg-3: #56626f;
   --color-line: rgb(11 31 58 / 0.1);
   --color-line-strong: rgb(11 31 58 / 0.2);
   --color-accent: #0f766e;
   --color-sky: #0f766e;
 
   --color-teal: #0e9384;
-  --color-teal-soft: #e8f4f2;
+  --color-teal-soft: #e3f1ee;
   --color-teal-light: #6fd3c6;
   --color-cta: #d0460b;
   --color-cta-deep: #ad3a08;
@@ -47,25 +47,26 @@
 
 :root {
   color-scheme: light;
+  interpolate-size: allow-keywords;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background: var(--color-ink);
+    background: var(--color-canvas);
     color: var(--color-fg);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--color-teal-soft);
-    color: var(--color-fg);
+    background: var(--color-cta);
+    color: #fff;
   }
 
   :focus-visible {
@@ -79,14 +80,13 @@
 }
 
 @layer components {
-  /* centred content column */
   .frame {
     margin-inline: auto;
     width: 100%;
-    max-width: 78rem;
+    max-width: 80rem;
   }
 
-  /* small section label — sentence case, quiet */
+  /* quiet label (forms, small headings) */
   .eyebrow {
     font-size: 0.875rem;
     font-weight: 500;
@@ -94,32 +94,64 @@
     color: var(--color-fg-3);
   }
 
-  /* headings */
+  /* section tag pill: "● #02 Services" */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background: var(--color-ink-2);
+    padding: 0.4375rem 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: var(--color-fg);
+  }
+  .tag::before {
+    content: "";
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 9999px;
+    background: var(--color-cta);
+  }
+  .tag-dark {
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+  }
+
+  /* headings: large, firm, tight */
   .display {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.022em;
+    font-weight: 500;
+    letter-spacing: -0.028em;
     line-height: 1.1;
     text-wrap: balance;
   }
+  /* accent words in headings: brand teal */
+  .accent {
+    color: var(--color-accent);
+  }
+  .bg-navy .accent,
+  .text-snow .accent {
+    color: var(--color-teal-light);
+  }
 
-  /* buttons — flat, small radius */
+  /* pill buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     min-height: 3rem;
-    padding-inline: 1.25rem;
-    border-radius: 0.375rem;
+    padding-inline: 1.5rem;
+    border-radius: 9999px;
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.2;
     text-align: center;
     transition:
-      background-color 0.2s,
-      border-color 0.2s,
-      color 0.2s;
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
   }
   .btn-cta {
     background: var(--color-cta);
@@ -134,6 +166,13 @@
   }
   .btn-navy:hover {
     background: var(--color-navy-2);
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--color-fg);
+  }
+  .btn-white:hover {
+    background: var(--color-ink-2);
   }
   .btn-outline {
     border: 1px solid var(--color-line-strong);
@@ -155,7 +194,6 @@
     opacity: 0.6;
   }
 
-  /* text link with an underline that appears on hover */
   .link {
     text-decoration-line: underline;
     text-decoration-color: var(--color-line-strong);
@@ -166,10 +204,9 @@
     text-decoration-color: currentColor;
   }
 
-  /* bordered panel (no shadow) */
+  /* white rounded card */
   .card {
-    border: 1px solid var(--color-line);
-    border-radius: 0.5rem;
+    border-radius: 1rem;
     background: var(--color-ink);
   }
 
@@ -178,7 +215,7 @@
     width: 100%;
     min-height: 3rem;
     border: 1px solid var(--color-line-strong);
-    border-radius: 0.375rem;
+    border-radius: 0.75rem;
     background: var(--color-ink);
     padding: 0.75rem 0.875rem;
     font-size: 1rem;
@@ -188,7 +225,7 @@
       box-shadow 0.15s;
   }
   .field::placeholder {
-    color: #8592a3;
+    color: #85909c;
   }
   .field:hover {
     border-color: rgb(11 31 58 / 0.34);
@@ -208,49 +245,138 @@
     background-position: right 0.875rem center;
     padding-right: 2.25rem;
   }
+
+  /* smooth-opening accordion (where supported) */
+  details.kc-acc::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.45s var(--ease),
+      content-visibility 0.45s allow-discrete;
+  }
+  details.kc-acc[open]::details-content {
+    block-size: auto;
+  }
 }
 
-/* ------------------------------------------------------------------
-   Scroll reveal — pure CSS (scroll-driven animations), no JavaScript.
-   `data-reveal` fades an element up as it enters the viewport;
-   `data-stagger` does the same for each child, slightly offset.
-   Browsers without support simply show the content.
-------------------------------------------------------------------- */
-@keyframes kc-reveal {
+/* ==================================================================
+   Motion
+   - [data-split-load]  heading words slide up on page load (CSS only)
+   - [data-split]       heading words slide up when scrolled into view
+   - [data-fade]        element fades up when scrolled into view
+   - [data-img]         photo settles from a slight zoom when in view
+   - [data-scrub]       words fill in from faint to solid as you scroll
+   - [data-rise]        children rise from offsets as you scroll (desktop)
+   - .kc-marquee        endless horizontal strip
+   In-view classes are added by <Motion />. Hiding before reveal only
+   happens under html.kc-js, so content is always visible without JS.
+   ================================================================== */
+[data-split] .w,
+[data-split-load] .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+[data-split] .w > span,
+[data-split-load] .w > span,
+[data-scrub] .w > span {
+  display: inline-block;
+}
+
+@keyframes kc-word-up {
   from {
-    opacity: 0;
-    transform: translateY(1.5rem);
+    transform: translateY(110%);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
+@keyframes kc-scrub {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes kc-lift {
+  from {
+    transform: translateY(var(--y, 0px));
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes kc-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.kc-marquee {
+  display: flex;
+  width: max-content;
+  animation: kc-marquee var(--dur, 60s) linear infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-split-load] .w > span {
+    animation: kc-word-up 1s var(--ease) both;
+    animation-delay: calc(var(--d, 0s) + var(--i) * 60ms);
+  }
+  .kc-js [data-split] .w > span {
+    transform: translateY(110%);
+    transition: transform 1s var(--ease);
+    transition-delay: calc(var(--d, 0s) + var(--i) * 45ms);
+  }
+  .kc-js [data-split].in .w > span {
+    transform: none;
+  }
+  .kc-js [data-fade] {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition:
+      opacity 0.9s ease var(--d, 0s),
+      transform 1s var(--ease) var(--d, 0s);
+  }
+  .kc-js [data-fade].in {
+    opacity: 1;
+    transform: none;
+  }
+  .kc-js [data-img] img {
+    transform: scale(1.14);
+    transition: transform 1.6s var(--ease);
+  }
+  .kc-js [data-img].in img {
+    transform: none;
+  }
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    [data-reveal],
-    [data-stagger] > * {
-      animation: kc-reveal ease-out both;
+    [data-scrub] {
+      view-timeline: --kc-scrub block;
+    }
+    [data-scrub] .w > span {
+      animation: kc-scrub linear both;
+      animation-duration: auto;
+      animation-timeline: --kc-scrub;
+      animation-range: cover calc(12% + var(--p) * 34%) cover calc(18% + var(--p) * 34%);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    [data-rise] > * {
+      animation: kc-lift linear both;
       animation-duration: auto;
       animation-timeline: view();
-      animation-range: entry 0% cover 20%;
-    }
-    [data-stagger] > :nth-child(2) {
-      animation-range: entry 3% cover 23%;
-    }
-    [data-stagger] > :nth-child(3) {
-      animation-range: entry 6% cover 26%;
-    }
-    [data-stagger] > :nth-child(n + 4) {
-      animation-range: entry 9% cover 29%;
+      animation-range: entry 0% cover 50%;
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -258,11 +384,14 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .kc-marquee {
+    animation: none !important;
+  }
 }
 
 /* ── Hindi (Devanagari): matras need taller lines; no negative tracking ── */
 .display:lang(hi) {
-  line-height: 1.32 !important;
+  line-height: 1.3 !important;
   letter-spacing: 0 !important;
 }
 :is(h1, h2, h3, p, span, a, label, li):lang(hi) {

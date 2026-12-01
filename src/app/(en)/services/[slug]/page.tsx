@@ -7,6 +7,7 @@ import { ArrowRight, Phone, Plus } from "lucide-react";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import MobileCta from "@/components/MobileCta";
+import Motion from "@/components/Motion";
 import { servicePhotos } from "@/components/Services";
 import { servicePages, site } from "@/content/site";
 import "@/styles/register.css";
@@ -57,9 +58,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <Header lang="en" />
-      <main id="main">
+      <main id="main" data-lenis>
         {/* ── hero ─────────────────────────────────── */}
-        <section className="bg-ink">
+        <section >
           <div className="frame grid gap-10 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:items-end lg:gap-8 lg:px-12 lg:pb-24 lg:pt-16">
             <div className="lg:col-span-6">
               <nav aria-label="Breadcrumb" className="text-sm text-fg-3">
@@ -88,7 +89,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <p className="mt-5 text-sm text-fg-3">No public rates — share a confidential budget in the form.</p>
             </div>
             <div
-              className="rv relative aspect-[4/3] overflow-hidden rounded-lg bg-ink-3 lg:col-span-6"
+              className="rv relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink-3 lg:col-span-6"
               style={{ "--d": "0.1s" } as CSSProperties}
             >
               <Image
@@ -105,9 +106,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
 
         {/* ── scope / use case / coverage ──────────── */}
-        <section aria-labelledby="scope-title" className="bg-ink">
+        <section aria-labelledby="scope-title">
           <div className="frame px-5 sm:px-8 lg:px-12">
-            <div data-stagger className="grid gap-12 border-t border-line py-16 lg:grid-cols-3 lg:gap-8 lg:py-24">
+            <div data-fade className="grid gap-12 border-t border-line py-16 lg:grid-cols-3 lg:gap-8 lg:py-24">
               <div>
                 <h2 id="scope-title" className="eyebrow">
                   Service scope
@@ -125,7 +126,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <h2 className="eyebrow">Example use case</h2>
                 <p className="mt-5 text-xl leading-relaxed text-fg">{page.useCase}</p>
               </div>
-              <div className="rounded-lg bg-ink-2 p-6 lg:p-8">
+              <div className="rounded-2xl bg-ink p-6 lg:p-8">
                 <h2 className="eyebrow">Location coverage</h2>
                 <p className="mt-4 flex items-center gap-2.5 text-2xl font-semibold text-fg">
                   <span aria-hidden className="size-2 rounded-full bg-teal" /> {site.city}
@@ -140,13 +141,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
 
         {/* ── process ─────────────────────────────── */}
-        <section aria-labelledby="how-title" className="bg-ink">
+        <section aria-labelledby="how-title">
           <div className="frame px-5 sm:px-8 lg:px-12">
             <div className="border-t border-line py-16 lg:py-24">
-              <h2 id="how-title" data-reveal className="display text-[clamp(1.75rem,3vw,2.5rem)] text-fg">
+              <h2 id="how-title" data-fade className="display text-[clamp(1.75rem,3vw,2.5rem)] text-fg">
                 How a request works
               </h2>
-              <ol data-stagger className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              <ol data-fade className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
                 {STEPS.map((step, n) => (
                   <li key={step} className="border-t border-fg pt-5">
                     <span className="text-sm font-medium tabular-nums text-fg-3">{String(n + 1).padStart(2, "0")}</span>
@@ -159,13 +160,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
 
         {/* ── FAQ ─────────────────────────────────── */}
-        <section aria-labelledby="faq-title" className="bg-ink">
+        <section aria-labelledby="faq-title">
           <div className="frame px-5 sm:px-8 lg:px-12">
             <div className="grid gap-10 border-t border-line py-16 lg:grid-cols-12 lg:gap-8 lg:py-24">
-              <h2 id="faq-title" data-reveal className="display text-[clamp(1.75rem,3vw,2.5rem)] text-fg lg:col-span-4">
+              <h2 id="faq-title" data-fade className="display text-[clamp(1.75rem,3vw,2.5rem)] text-fg lg:col-span-4">
                 Questions
               </h2>
-              <div data-stagger className="border-t border-line lg:col-span-7 lg:col-start-6">
+              <div data-fade className="border-t border-line lg:col-span-7 lg:col-start-6">
                 {page.faqs.map((f) => (
                   <details key={f.q} className="group border-b border-line">
                     <summary className="flex min-h-16 cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
@@ -181,8 +182,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
 
         {/* ── closing CTA ─────────────────────────── */}
-        <section aria-labelledby="cta-title" className="bg-ink px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
-          <div data-reveal className="frame rounded-lg bg-navy text-snow">
+        <section aria-labelledby="cta-title" className="px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
+          <div data-fade className="frame rounded-[1.25rem] bg-navy text-snow">
             <div className="flex flex-col gap-6 p-7 sm:p-10 lg:flex-row lg:items-end lg:justify-between lg:p-14">
               <div>
                 <h2 id="cta-title" className="display text-[clamp(1.75rem,3vw,2.5rem)]">
@@ -211,6 +212,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       </main>
       <Footer lang="en" />
       <MobileCta lang="en" />
+      <Motion />
     </>
   );
 }

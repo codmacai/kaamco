@@ -5,11 +5,12 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { dict, type Lang } from "@/content/i18n";
 import { track as trackEvent } from "@/lib/track";
+import Words from "../Words";
 import { getPaths, type PathKey } from "./paths";
 
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
-/** Hero: headline plus three equal-weight paths — Hire Manpower, Find Work, Become a Partner. */
+/** Hero: centred headline plus three equal-weight paths — Hire Manpower, Find Work, Become a Partner. */
 export default function Chooser({
   lang,
   onChoose,
@@ -22,26 +23,29 @@ export default function Chooser({
   const t = dict[lang].hero;
   const paths = getPaths(lang);
   return (
-    <Tag id={Tag === "main" ? "main" : "top"} aria-labelledby="hero-title" className="bg-ink">
-      <div className="frame px-5 pb-12 pt-6 sm:px-8 sm:pt-10 md:pb-14 lg:px-12 lg:pb-20 lg:pt-14">
-        <p className="rv eyebrow" style={delay(0)}>
+    <Tag id={Tag === "main" ? "main" : "top"} aria-labelledby="hero-title">
+      <div className="frame px-5 pb-4 pt-6 text-center sm:px-8 sm:pt-14 lg:px-12 lg:pt-20">
+        <p className="rv tag" style={delay(0)}>
           {t.eyebrow}
         </p>
-        <div className="mt-3 grid gap-3 sm:mt-4 sm:gap-5 lg:mt-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <h1 id="hero-title" className="rv display text-[clamp(2.25rem,5.6vw,4.5rem)] text-fg lg:col-span-8" style={delay(0.05)}>
-            {t.title[0]} <br className="hidden sm:block" />
-            {t.title[1]}
-          </h1>
-          <p className="rv kc-lead max-w-md text-base leading-relaxed text-fg-2 sm:text-lg lg:col-span-4 lg:pb-2" style={delay(0.1)}>
-            {t.lead}
-          </p>
-        </div>
+        <Words
+          as="h1"
+          id="hero-title"
+          mode="load"
+          breakLines
+          text={t.title}
+          delay={0.05}
+          className="display mx-auto mt-4 max-w-5xl text-[clamp(2.4rem,6.4vw,5.25rem)] text-fg sm:mt-6"
+        />
+        <p className="rv kc-lead mx-auto mt-4 max-w-xl text-base leading-relaxed text-fg-2 sm:mt-6 sm:text-lg" style={delay(0.35)}>
+          {t.lead}
+        </p>
 
         <h2 className="sr-only">{t.cardsLabel}</h2>
-        {/* Phones: three compact rows that fit on one screen. Tablet/desktop: three equal columns. */}
-        <ul className="mt-6 grid gap-2.5 sm:mt-10 md:grid-cols-3 md:gap-6 lg:mt-12 lg:gap-8">
+        {/* Three equal options; compact so all three fit the first screen on phones. */}
+        <ul className="mx-auto mt-6 grid max-w-6xl gap-2.5 text-left sm:mt-10 md:grid-cols-3 md:gap-4 lg:mt-12">
           {paths.map((p, i) => (
-            <li key={p.key} className="rv" style={delay(0.18 + i * 0.07)}>
+            <li key={p.key} className="rv" style={delay(0.45 + i * 0.08)}>
               <button
                 type="button"
                 onClick={() => {
@@ -49,11 +53,11 @@ export default function Chooser({
                   onChoose(p.key);
                 }}
                 aria-label={`${p.audience}: ${p.cta}`}
-                className="group flex h-full w-full items-center gap-3 rounded-lg border border-line-strong p-2.5 pr-3 text-left transition-colors active:bg-ink-2 md:flex-col md:items-stretch md:gap-0 md:rounded-none md:border-0 md:p-0 md:active:bg-transparent"
+                className="group flex h-full w-full items-center gap-3 rounded-2xl bg-ink p-2.5 pr-3 text-left transition-shadow duration-300 hover:shadow-[0_10px_30px_-12px_rgb(11_31_58/0.25)] lg:gap-4 lg:p-3 lg:pr-4"
               >
                 {/* photo — named so it morphs into the form page */}
                 <span
-                  className="relative block size-16 shrink-0 overflow-hidden rounded-md bg-ink-3 md:aspect-[16/10] md:size-auto md:w-full md:rounded-lg"
+                  className="relative block size-16 shrink-0 overflow-hidden rounded-xl bg-ink-3 lg:size-20"
                   style={{ viewTransitionName: `kc-photo-${p.key}` }}
                 >
                   <Image
@@ -62,31 +66,24 @@ export default function Chooser({
                     fill
                     loading="eager"
                     placeholder="blur"
-                    sizes="(min-width: 768px) 33vw, 128px"
-                    className="object-cover transition-transform duration-700 ease-out md:group-hover:scale-[1.03]"
+                    sizes="160px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     style={{ objectPosition: p.position }}
                   />
                 </span>
-
-                <span className="flex min-w-0 flex-1 flex-col md:mt-5">
-                  <span className="block text-[0.8125rem] font-medium text-fg-3 md:text-sm">{p.audience}</span>
-                  <span className="display mt-0.5 block text-[1.1875rem] text-fg md:mt-1.5 md:text-[1.75rem]">{p.title}</span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="block text-[0.8125rem] text-fg-3">{p.audience}</span>
+                  <span className="mt-0.5 block text-[1.1875rem] font-medium leading-snug tracking-tight text-fg lg:text-xl">{p.title}</span>
                   {p.sub && (
-                    <span lang="hi" className="block text-[0.875rem] leading-snug text-fg-3 md:mt-0.5 md:text-lg">
+                    <span lang="hi" className="block text-[0.875rem] leading-snug text-fg-3">
                       {p.sub}
                     </span>
                   )}
-                  <span className="mt-3 hidden max-w-sm text-[0.9375rem] leading-relaxed text-fg-2 md:block">{p.text}</span>
-                  <span className="mt-auto hidden pt-6 md:block">
-                    <span className="btn btn-cta">
-                      {p.cta}
-                      <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                    </span>
-                  </span>
                 </span>
-
-                {/* phone-only action arrow */}
-                <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-md bg-cta text-snow md:hidden">
+                <span
+                  aria-hidden
+                  className="grid size-10 shrink-0 place-items-center rounded-full bg-cta text-snow transition-transform duration-300 group-hover:-rotate-45"
+                >
                   <ArrowRight className="size-5" />
                 </span>
               </button>

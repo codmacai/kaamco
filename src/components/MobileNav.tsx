@@ -26,27 +26,27 @@ export default function MobileNav({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <div className="xl:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? t.header.closeMenu : t.header.openMenu}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-10 place-items-center rounded-md border border-line-strong text-fg"
+        className="grid size-10 place-items-center rounded-full bg-ink-2 text-fg"
       >
         {open ? <X className="size-5" /> : <Menu className="size-5" />}
       </button>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto border-t border-line bg-ink">
+        <div id="mobile-menu" className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-canvas pt-20">
           <nav aria-label="Mobile" className="flex flex-col px-5 py-2">
             {t.nav.map((item) => (
               <a
                 key={item.href}
                 href={lp(item.href, lang)}
                 onClick={() => setOpen(false)}
-                className="flex min-h-14 items-center justify-between border-b border-line py-3.5 text-xl font-medium text-fg"
+                className="flex min-h-14 items-center justify-between border-b border-line py-3.5 text-2xl tracking-tight text-fg"
               >
                 {item.label}
                 <ArrowRight aria-hidden className="size-4 text-fg-3" />

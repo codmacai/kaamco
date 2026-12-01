@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { dict, lp, type Lang } from "@/content/i18n";
 import { legalPages, servicePages, site } from "@/content/site";
@@ -8,7 +9,7 @@ export default function Footer({ lang }: { lang: Lang }) {
   const tel = `tel:${site.contact.phone.replace(/\s/g, "")}`;
   const linkCls = "text-[0.9375rem] text-snow/80 transition-colors hover:text-snow";
   return (
-    <footer className="bg-navy pb-20 text-snow/70 xl:pb-0">
+    <footer className="overflow-hidden rounded-t-[1.25rem] bg-navy pb-20 text-snow/70 lg:pb-0">
       <div className="frame grid gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:py-20">
         <div className="lg:col-span-5">
           <Logo onDark className="h-10" />
@@ -76,6 +77,15 @@ export default function Footer({ lang }: { lang: Lang }) {
             © 2026 {site.name}. {t.footer.rights}
           </p>
           <p>{site.tagline}</p>
+        </div>
+      </div>
+      <div aria-hidden className="select-none overflow-hidden pb-6 pt-2">
+        <div className="kc-marquee" style={{ "--dur": "40s" } as CSSProperties}>
+          {Array.from({ length: 6 }).map((_, i) => (
+            <span key={i} className="whitespace-nowrap pr-[0.3em] text-[clamp(5rem,17vw,15rem)] font-medium leading-[0.9] tracking-[-0.05em] text-snow">
+              KAAM-CO<span className="text-cta">.</span>
+            </span>
+          ))}
         </div>
       </div>
     </footer>

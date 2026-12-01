@@ -19,7 +19,7 @@ export default function LangSwitch({ lang, className = "" }: { lang: Lang; class
         e.preventDefault();
         window.location.assign(target + window.location.hash);
       }}
-      className={`inline-flex h-10 items-center rounded-md border border-line-strong px-3 text-[0.875rem] font-medium text-fg transition-colors hover:border-fg ${className}`}
+      className={`inline-flex h-10 items-center rounded-full bg-ink-2 px-3.5 text-[0.875rem] font-medium text-fg transition-colors hover:bg-ink-3 ${className}`}
     >
       {t.label}
     </a>

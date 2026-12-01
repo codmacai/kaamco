@@ -211,7 +211,7 @@ const en = {
 
   faq: {
     label: "FAQs",
-    title: "Common questions",
+    title: ["Common", "questions"] as string[],
     items: [
       {
         q: "How soon will someone contact me?",
@@ -291,6 +291,30 @@ const en = {
     text: "Tell us your workforce categories, capacity and the locations you cover. We call to understand how you operate.",
     points: ["Share categories and capacity", "No documents at this stage", "Verification only if we move forward"],
     cta: "Become a Partner",
+  },
+
+  why: {
+    label: "Why KAAM-CO",
+    statement:
+      "One team for businesses that need people, workers looking for work and contractors who supply workforce. Every request is reviewed by a person before we call.",
+  },
+
+  stats: {
+    label: "About KAAM-CO",
+    items: [
+      { n: 4, prefix: "", suffix: "", label: "Core services", text: "Housekeeping, shifting, warehouse and facility support." },
+      { n: 3, prefix: "", suffix: "", label: "Ways to work with us", text: "Hire manpower, find work or become a partner." },
+      { n: 2, prefix: "", suffix: "", label: "Languages", text: "Every form in English and हिंदी." },
+      { n: 0, prefix: "₹", suffix: "", label: "Registration fee", text: "Free for workers. No documents to start." },
+    ],
+    segmentsLabel: "Built for",
+    segments: ["Corporate offices", "Warehouses & logistics", "Facility teams", "Office moves", "Manpower contractors"],
+  },
+
+  cta: {
+    label: "Get started",
+    title: ["Tell us what", "you need."],
+    text: "Takes about two minutes. You get a reference ID straight away.",
   },
 
   form: {
@@ -594,7 +618,7 @@ const hi: Dict = {
 
   faq: {
     label: "सवाल-जवाब",
-    title: "आम सवाल",
+    title: ["आम", "सवाल"],
     items: [
       {
         q: "मुझसे कितनी जल्दी संपर्क होगा?",
@@ -674,6 +698,30 @@ const hi: Dict = {
     text: "अपनी वर्कफ़ोर्स श्रेणियाँ, क्षमता और शहर बताइए। आपके काम करने का तरीका समझने के लिए हम कॉल करते हैं।",
     points: ["श्रेणियाँ और क्षमता बताइए", "अभी किसी दस्तावेज़ की ज़रूरत नहीं", "जाँच सिर्फ़ आगे बढ़ने पर"],
     cta: "पार्टनर बनें",
+  },
+
+  why: {
+    label: "KAAM-CO क्यों",
+    statement:
+      "कामगार चाहने वाले व्यवसायों, काम ढूँढ रहे लोगों और कामगार सप्लाई करने वाले ठेकेदारों के लिए एक टीम। कॉल करने से पहले हर अनुरोध हमारी टीम खुद देखती है।",
+  },
+
+  stats: {
+    label: "KAAM-CO के बारे में",
+    items: [
+      { n: 4, prefix: "", suffix: "", label: "मुख्य सेवाएँ", text: "हाउसकीपिंग, शिफ्टिंग, वेयरहाउस और फ़ैसिलिटी सपोर्ट।" },
+      { n: 3, prefix: "", suffix: "", label: "जुड़ने के तरीके", text: "कामगार चाहिए, काम चाहिए या पार्टनर बनें।" },
+      { n: 2, prefix: "", suffix: "", label: "भाषाएँ", text: "हर फ़ॉर्म English और हिंदी में।" },
+      { n: 0, prefix: "₹", suffix: "", label: "रजिस्ट्रेशन फ़ीस", text: "कामगारों के लिए मुफ़्त। शुरू करने के लिए कोई दस्तावेज़ नहीं।" },
+    ],
+    segmentsLabel: "किनके लिए",
+    segments: ["कॉर्पोरेट ऑफ़िस", "वेयरहाउस और लॉजिस्टिक्स", "फ़ैसिलिटी टीमें", "ऑफ़िस शिफ्टिंग", "मैनपावर ठेकेदार"],
+  },
+
+  cta: {
+    label: "शुरू करें",
+    title: ["बताइए, आपको", "क्या चाहिए।"],
+    text: "लगभग दो मिनट लगते हैं। तुरंत रेफ़रेंस ID मिलती है।",
   },
 
   form: {

@@ -1,13 +1,12 @@
-import { IBM_Plex_Sans, IBM_Plex_Sans_Devanagari } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 
-// Corporate type: IBM Plex Sans for English and its matching Devanagari cut for Hindi,
-// so both languages read as one family. Self-hosted at build time by next/font.
-export const plex = IBM_Plex_Sans({ subsets: ["latin"], variable: "--font-plex", display: "swap" });
-export const plexHindi = IBM_Plex_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-hi",
+// Corporate type: Poppins for headings (it also covers Devanagari, so Hindi matches),
+// Inter for body text. Self-hosted at build time by next/font.
+export const poppins = Poppins({
+  subsets: ["latin", "devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-poppins",
   display: "swap",
-  preload: false, // fetched when Devanagari text renders
 });
-export const fontVars = `${plex.variable} ${plexHindi.variable}`;
+export const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+export const fontVars = `${poppins.variable} ${inter.variable}`;

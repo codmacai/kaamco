@@ -1,7 +1,6 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { dict, type Lang } from "@/content/i18n";
 import { track as trackEvent } from "@/lib/track";
@@ -9,6 +8,12 @@ import Words from "../Words";
 import { getPaths, type PathKey } from "./paths";
 
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
+
+// Short labels so all three buttons fit one row on small phones.
+const SHORT: Record<Lang, Record<PathKey, string>> = {
+  en: { company: "Need manpower", worker: "Find work", supplier: "Supply manpower" },
+  hi: { company: "कामगार चाहिए", worker: "काम चाहिए", supplier: "कामगार सप्लाई" },
+};
 
 /** Hero: centred headline plus three equal-weight paths — Hire Manpower, Find Work, Become a Partner. */
 export default function Chooser({
@@ -42,8 +47,8 @@ export default function Chooser({
         </p>
 
         <h2 className="sr-only">{t.cardsLabel}</h2>
-        {/* Three equal options; compact so all three fit the first screen on phones. */}
-        <ul className="mx-auto mt-6 grid max-w-6xl gap-2.5 text-left sm:mt-10 md:grid-cols-3 md:gap-4 lg:mt-12">
+        {/* Three equal options as small buttons in one row. */}
+        <ul className="mx-auto mt-6 grid max-w-sm grid-cols-3 gap-2 sm:mt-9 sm:flex sm:max-w-none sm:justify-center sm:gap-3">
           {paths.map((p, i) => (
             <li key={p.key} className="rv" style={delay(0.45 + i * 0.08)}>
               <button
@@ -53,39 +58,11 @@ export default function Chooser({
                   onChoose(p.key);
                 }}
                 aria-label={`${p.audience}: ${p.cta}`}
-                className="group flex h-full w-full items-center gap-3 rounded-2xl bg-ink p-2.5 pr-3 text-left transition-shadow duration-300 hover:shadow-[0_10px_30px_-12px_rgb(11_31_58/0.25)] lg:gap-4 lg:p-3 lg:pr-4"
+                className="btn btn-cta h-full w-full min-h-12 rounded-2xl px-2 text-[0.8125rem] leading-tight sm:rounded-full sm:px-6 sm:text-[0.9375rem]"
               >
-                {/* photo — named so it morphs into the form page */}
-                <span
-                  className="relative block size-16 shrink-0 overflow-hidden rounded-xl bg-ink-3 lg:size-20"
-                  style={{ viewTransitionName: `kc-photo-${p.key}` }}
-                >
-                  <Image
-                    src={p.image}
-                    alt=""
-                    fill
-                    loading="eager"
-                    placeholder="blur"
-                    sizes="160px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                    style={{ objectPosition: p.position }}
-                  />
-                </span>
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="block text-[0.8125rem] text-fg-3">{p.audience}</span>
-                  <span className="mt-0.5 block text-[1.1875rem] font-medium leading-snug tracking-tight text-fg lg:text-xl">{p.title}</span>
-                  {p.sub && (
-                    <span lang="hi" className="block text-[0.875rem] leading-snug text-fg-3">
-                      {p.sub}
-                    </span>
-                  )}
-                </span>
-                <span
-                  aria-hidden
-                  className="grid size-10 shrink-0 place-items-center rounded-full bg-cta text-snow transition-transform duration-300 group-hover:-rotate-45"
-                >
-                  <ArrowRight className="size-5" />
-                </span>
+                <span className="sm:hidden">{SHORT[lang][p.key]}</span>
+                <span className="hidden sm:inline">{p.title}</span>
+                <ArrowRight aria-hidden className="hidden size-4 sm:block" />
               </button>
             </li>
           ))}
